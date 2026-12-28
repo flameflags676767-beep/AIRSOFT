@@ -71,6 +71,14 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh}
 .shop-grid{display:grid;grid-template-columns:repeat(3,minmax(130px,180px));gap:12px;margin:8px 0}
 .skin-choice{min-height:105px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.skin-swatch{width:48px;height:48px;border-radius:50%;border:2px solid #c6edf4;background:linear-gradient(135deg,#dce9eb,#52646c)}.skin-choice[data-skin="night"] .skin-swatch{background:linear-gradient(135deg,#5262a3,#101a30)}.skin-choice[data-skin="forest"] .skin-swatch{background:linear-gradient(135deg,#77966a,#263a2b)}
 #menuNotice{min-height:18px;color:#a9d7e0;font-size:11px}
+.skin-choice{position:relative;overflow:hidden;border-color:#55727d;background:linear-gradient(145deg,#172a35,#071017);transition:transform .2s,border-color .2s,box-shadow .2s}.skin-choice:hover{transform:translateY(-4px);border-color:#b8f4ff;box-shadow:0 8px 28px #3deaff30}.skin-choice b{letter-spacing:1px}.skin-choice small{color:#9eb8c0}
+.skin-choice[data-skin="crimson"] .skin-swatch{background:linear-gradient(135deg,#ff4658,#270710)}.skin-choice[data-skin="phantom"] .skin-swatch{background:linear-gradient(135deg,#d6e8f3,#202b43)}.skin-choice[data-skin="gold"] .skin-swatch{background:linear-gradient(135deg,#f5d477,#59421c)}
+#scopeOverlay{display:none;position:fixed;inset:0;z-index:8;pointer-events:none;background:radial-gradient(circle at center,transparent 0 34.5%,rgba(0,0,0,.08) 35%,rgba(0,0,0,.94) 37%,#020407 42%);overflow:hidden}
+#scopeOverlay:before{content:"";position:absolute;left:50%;top:50%;width:min(70vmin,760px);height:min(70vmin,760px);transform:translate(-50%,-50%);border:13px solid #111820;border-radius:50%;box-shadow:0 0 0 3px #82919a,0 0 28px 10px #000,inset 0 0 22px #000;background:radial-gradient(circle,#ffffff08 0 58%,#0005 100%)}
+#scopeOverlay:after{content:"";position:absolute;left:50%;top:50%;width:min(65vmin,700px);height:min(65vmin,700px);transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(90deg,transparent calc(50% - .6px),#e9edf0d9 50%,transparent calc(50% + .6px)),linear-gradient(0deg,transparent calc(50% - .6px),#e9edf0d9 50%,transparent calc(50% + .6px));mask-image:radial-gradient(circle,black 0 58%,transparent 59%)}
+#scopeCenter{position:absolute;left:50%;top:50%;width:9px;height:9px;border:1px solid #ff5b5b;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 7px #ff3333}
+#scopeLabel{position:absolute;left:50%;top:calc(50% + min(36vmin,380px));transform:translateX(-50%);font:11px monospace;letter-spacing:3px;color:#dce8ed;text-shadow:0 1px 5px #000}
+@media(max-width:650px){#scopeOverlay:before{width:82vmin;height:82vmin}#scopeOverlay:after{width:77vmin;height:77vmin}}
 @keyframes soldierFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @keyframes platformFloat{0%,100%{filter:brightness(.9);transform:perspective(240px) rotateX(58deg) scale(1)}50%{filter:brightness(1.25);transform:perspective(240px) rotateX(58deg) scale(1.04)}}
 @media(max-width:650px){.menu-top{padding:18px 18px}.menu-brand{font-size:11px;letter-spacing:3px}.menu-shop{padding:11px 15px}.menu-character{top:12%;transform:translateX(-50%) scale(.78);transform-origin:top center}.menu-bottom{bottom:4%;gap:10px}.menu-play{height:68px;font-size:20px}.menu-description{font-size:11px}.menu-panel h2{font-size:25px}.mode-grid{grid-template-columns:1fr;width:min(88vw,340px);gap:10px}.mode-card{min-height:115px;padding:17px}.shop-grid{grid-template-columns:1fr;max-height:48vh;overflow:auto}.skin-choice{min-height:74px;flex-direction:row}.menu-panel{padding:18px}}
@@ -84,9 +92,9 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh}
  <div id="vig"></div><div id="blood"></div>
  <div id="obj"></div><div id="compass"></div><div id="feed"></div>
  <div class="ch"></div><div class="ch"></div><div class="ch"></div><div class="ch"></div>
- <div id="hit"><i></i><i></i><i></i><i></i></div><div id="dmg"><i></i></div><div id="msg"></div>
+ <div id="hit"><i></i><i></i><i></i><i></i></div><div id="scopeOverlay"><div id="scopeCenter"></div><div id="scopeLabel">WHITE RIDGE · 4× OPTIC</div></div><div id="dmg"><i></i></div><div id="msg"></div>
  <div id="vit">VITALS <span id="hp">100</span><div class="bar"><i id="hpbar"></i></div></div>
- <div id="ammo"><b id="mag">30</b> <span id="res">/ 180</span><small>556 CARBINE · <span id="nade">3</span> FRAG</small></div>
+ <div id="ammo"><b id="mag">30</b> <span id="res">/ 180</span><small><span id="weaponLabel">556 CARBINE</span> · <span id="nade">3</span> FRAG　|　1 카빈 / 2 저격총</small></div>
 </div>
 <div id="start">
  <section id="mainMenu">
@@ -104,7 +112,7 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh}
   <button class="menu-back" id="modeBack">뒤로</button>
  </section>
  <section class="menu-panel" id="shopScreen" hidden><h2>장비 상점</h2><p>캐릭터 외형을 선택하세요</p>
-  <div class="shop-grid"><button class="skin-choice" data-skin="snow"><i class="skin-swatch"></i><b>설산 정찰</b><small>기본 스킨</small></button><button class="skin-choice" data-skin="night"><i class="skin-swatch"></i><b>야간 침투</b><small>프리뷰</small></button><button class="skin-choice" data-skin="forest"><i class="skin-swatch"></i><b>삼림 위장</b><small>프리뷰</small></button></div>
+  <div class="shop-grid"><button class="skin-choice" data-skin="snow"><i class="skin-swatch"></i><b>빙설 유령</b><small>ARCTIC GHOST</small></button><button class="skin-choice" data-skin="night"><i class="skin-swatch"></i><b>나이트폴</b><small>NIGHTFALL</small></button><button class="skin-choice" data-skin="forest"><i class="skin-swatch"></i><b>헌터 위장</b><small>DEEP FOREST</small></button><button class="skin-choice" data-skin="crimson"><i class="skin-swatch"></i><b>크림슨 레이더</b><small>CRIMSON RAID</small></button><button class="skin-choice" data-skin="phantom"><i class="skin-swatch"></i><b>팬텀 스펙터</b><small>PHANTOM</small></button><button class="skin-choice" data-skin="gold"><i class="skin-swatch"></i><b>골드 스트라이크</b><small>GOLD STRIKE</small></button></div>
   <div id="menuNotice">스킨을 선택하면 캐릭터 미리보기에 적용됩니다.</div><button class="menu-back" id="shopBack">뒤로</button>
  </section>
  <b id="go" hidden>클릭하여 시작</b>
@@ -397,6 +405,11 @@ me.y=height(me.x,me.z);
 const eye=()=>[me.x,me.y+1.68-me.crouch*.65,me.z];
 const viewDir=(yaw=me.yaw,pitch=me.pitch)=>[-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)];
 const keys={},mouse={l:false,r:false};let running=false,locked=false,time=0,hitT=0,dmgT=0,dmgFrom=0,msgT=0,boomT=6;
+let activeWeapon='carbine';
+const ammoState={carbine:{mag:30,res:180},sniper:{mag:5,res:30}};
+const magSize=()=>activeWeapon==='sniper'?5:30;
+function saveAmmo(){ammoState[activeWeapon]={mag:me.mag,res:me.res};}
+function switchWeapon(type){if(type===activeWeapon||me.dead)return;saveAmmo();activeWeapon=type;me.mag=ammoState[type].mag;me.res=ammoState[type].res;me.reload=0;me.cool=.25;$('weaponLabel').textContent=type==='sniper'?'BOLT SNIPER':'556 CARBINE';say(type==='sniper'?'저격총 장착':'카빈 장착',1.5);}
  
 function rayBox(o,d,min,max){let a=0,b=1e9;for(let i=0;i<3;i++){if(Math.abs(d[i])<1e-9){if(o[i]<min[i]||o[i]>max[i])return 1e9;continue;}let p=(min[i]-o[i])/d[i],q=(max[i]-o[i])/d[i];if(p>q)[p,q]=[q,p];a=Math.max(a,p);b=Math.min(b,q);if(a>b)return 1e9;}return a;}
 function raySphere(o,d,c,r){const oc=sub(o,c),b=dot(oc,d),q=b*b-dot(oc,oc)+r*r;if(q<0)return 1e9;const t=-b-Math.sqrt(q);return t>0?t:1e9;}
@@ -410,19 +423,19 @@ function say(t,s=1.5){$('msg').textContent=t;msgT=s;}
 function damageEnemy(e,amount,head){if(e.dead)return;e.hp-=amount;hitT=.18;if(e.hp<=0){e.dead=.001;e.respawn=14;me.kills++;$('hit').className='kill';hitT=.35;feed(`적 제압 ${head?'· 헤드샷 ':''}· ${Math.round(Math.hypot(e.x-me.x,e.z-me.z))}m`);SFX.mark(true);}else{$('hit').className='';SFX.mark(false);}}
 function fire(){
   if(me.reload>0||me.cool>0||me.dead)return;if(me.mag<=0){SFX.click();me.cool=.25;reload();return;}
-  me.mag--;me.cool=.095;const spread=(me.ads>.7?.0015:.011)+me.spread*.02;
+  me.mag--;saveAmmo();me.cool=activeWeapon==='sniper'?.82:.095;const spread=(activeWeapon==='sniper'?(me.ads>.7?.00015:.006):(me.ads>.7?.0015:.011))+me.spread*.02;
   const o=eye(),d=viewDir(me.yaw+rr(-spread,spread),me.pitch+me.recoil+rr(-spread,spread));let{dist,kind}=raycast(o,d,400),target=null,head=false;
   for(const e of enemies){if(e.dead)continue;const gy=height(e.x,e.z);for(const[h,r,hd]of[[1.74,.17,true],[1.3,.3,false],[.95,.26,false],[.5,.22,false],[.15,.2,false]]){const t=raySphere(o,d,[e.x,gy+h,e.z],r);if(t<dist){dist=t;target=e;head=hd;kind='flesh';}}}
   const hit=add(o,mul(d,dist));
   if(kind){SFX.impact(hit,kind);if(kind==='metal')puff(hit,10,{spread:3,up:3,life:.25,size:.035,c:[1,.7,.25,1],add:2});else if(kind==='flesh')puff(hit,6,{spread:1,up:1,life:.3,size:.09,c:[.25,.05,.04,.8]});
     else puff(hit,10,{spread:1.4,up:3,life:.7,size:.12,grow:.5,c:kind==='snow'?[.85,.86,.92,.8]:[.45,.38,.3,.8]});}
-  if(target)damageEnemy(target,head?100:36,head);
+  if(target)damageEnemy(target,activeWeapon==='sniper'?100:(head?100:36),head);
   const right=[Math.cos(me.yaw),0,-Math.sin(me.yaw)],muzzle=add(add(o,mul(d,.9)),add(mul(right,.14*(1-me.ads)),[0,-.09*(1-me.ads)-.02,0]));
   tracers.push({a:muzzle,b:hit,t:0,c:[1,.8,.4]});
   const k=me.ads>.7?.65:1;me.recoilV+=.34*k;me.pitch+=.0035*k;me.kickYaw+=rr(-.006,.006)*k;me.kickZ=Math.min(me.kickZ+.035,.07);me.kickR=Math.min(me.kickR+.075,.14);me.spread=Math.min(1,me.spread+.16);me.shake=Math.min(1,me.shake+.25);me.flash=1;
   puff(muzzle,1,{spread:.2,up:.4,life:.5,size:.06,grow:.4,g:-.3,c:[.6,.58,.55,.22]});SFX.shot(null);
 }
-function reload(){if(me.reload>0||me.mag===30||me.res<=0||me.dead)return;me.reload=2.1;say('재장전',2);SFX.click(.15);SFX.click(1.2);SFX.click(1.75);}
+function reload(){if(me.reload>0||me.mag===magSize()||me.res<=0||me.dead)return;me.reload=activeWeapon==='sniper'?2.8:2.1;say('재장전',2);SFX.click(.15);SFX.click(1.2);SFX.click(1.75);}
 const nades=[];
 function throwNade(){if(me.nades<=0||me.dead)return;me.nades--;const d=viewDir();nades.push({p:add(eye(),mul(d,.6)),v:add(mul(d,19),[0,3,0]),t:2.2});SFX.click();}
 function explode(p){SFX.boom(p);const d=len(sub(p,eye()));me.shake=Math.min(2,me.shake+clamp(18/(d+3),0,1.6));
@@ -436,8 +449,8 @@ function collide(nx,nz){if(Math.abs(nx)>45||nz>60||nz<-140)return true;if(height
  
 function update(dt){
   time+=dt;me.cool-=dt;
-  if(me.dead){me.dead-=dt;if(me.dead<=0){Object.assign(me,{dead:0,hp:100,mag:30,res:180,nades:3,x:0,z:14,yaw:0,pitch:0,reload:0});me.y=height(0,14);}}
-  if(me.reload>0&&(me.reload-=dt)<=0){const n=Math.min(30-me.mag,me.res);me.mag+=n;me.res-=n;me.reload=0;}
+  if(me.dead){me.dead-=dt;if(me.dead<=0){Object.assign(me,{dead:0,hp:100,mag:30,res:180,nades:3,x:0,z:14,yaw:0,pitch:0,reload:0});ammoState.carbine={mag:30,res:180};ammoState.sniper={mag:5,res:30};activeWeapon='carbine';$('weaponLabel').textContent='556 CARBINE';me.y=height(0,14);}}
+  if(me.reload>0&&(me.reload-=dt)<=0){const n=Math.min(magSize()-me.mag,me.res);me.mag+=n;me.res-=n;me.reload=0;saveAmmo();}
   const alive=!me.dead;
   me.crouch=lerp(me.crouch,keys.KeyC?1:0,Math.min(1,dt*10));me.ads=lerp(me.ads,mouse.r&&me.reload<=0&&alive?1:0,Math.min(1,dt*13));
   let f=(keys.KeyW?1:0)-(keys.KeyS?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0);const l=Math.hypot(f,s)||1,sprint=keys.ShiftLeft&&f>0&&!mouse.r&&!mouse.l;
@@ -488,7 +501,7 @@ function scene(P,shadowPass){
 }
 function render(){
   const scale=Math.min(devicePixelRatio,1.25)*quality,w=Math.max(1,innerWidth*scale|0),h=Math.max(1,innerHeight*scale|0);if(w!==W||h!==H){canvas.width=W=w;canvas.height=H=h;}
-  const fov=lerp(74,48,me.ads)*Math.PI/180,sh=me.shake*.012,pitch=me.pitch+me.recoil+Math.sin(time*47)*sh,yaw=me.yaw+Math.sin(time*39)*sh*.7;
+  const fov=lerp(74,activeWeapon==='sniper'?12:48,me.ads)*Math.PI/180,sh=me.shake*.012,pitch=me.pitch+me.recoil+Math.sin(time*47)*sh,yaw=me.yaw+Math.sin(time*39)*sh*.7;
   const e=eye();if(me.dead)e[1]-=Math.min(1.2,(4-me.dead)*1.5);
   const d=viewDir(yaw,pitch),view=chain(RZ(me.dead?.35:-me.kickYaw*3),lookAt(e,add(e,d))),vp=mm(persp(fov,W/H,.08,800),view);
   // 그림자 패스 (플레이어 앞쪽 130m, 텍셀 고정으로 떨림 방지)
@@ -534,7 +547,8 @@ function drawParticles(vp,R,U,e){const q=[],corners=[[-1,-1],[1,-1],[1,1],[-1,-1
 // ───── HUD ─────
 const ch=[...document.querySelectorAll('.ch')];
 function hud(){
-  const gap=7+me.spread*26+((keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD)?7:0),op=(1-me.ads)*(me.dead?0:1);
+  const scoped=activeWeapon==='sniper'&&me.ads>.68&&!me.dead;$('scopeOverlay').style.display=scoped?'block':'none';
+  const gap=7+me.spread*26+((keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD)?7:0),op=(1-me.ads)*(me.dead?0:1)*(scoped?0:1);
   ch.forEach((c,i)=>{const v=i<2,s=i%2?1:-1;c.style.width=(v?2:9)+'px';c.style.height=(v?9:2)+'px';c.style.opacity=op;c.style.transform=v?`translate(-1px,${s*(gap+4.5)-4.5}px)`:`translate(${s*(gap+4.5)-4.5}px,-1px)`;});
   $('mag').textContent=me.mag;$('mag').style.color=me.mag<=8?'#ff6a45':'';$('res').textContent='/ '+me.res;$('nade').textContent=me.nades;$('hp').textContent=Math.ceil(me.hp);$('hpbar').style.width=me.hp+'%';
   $('obj').textContent=`검문소 적 제압  ·  ${me.kills}`;
@@ -553,10 +567,10 @@ $('shopBtn').addEventListener('click',()=>{$('mainMenu').hidden=true;$('shopScre
 $('shopBack').addEventListener('click',()=>{$('shopScreen').hidden=true;$('mainMenu').hidden=false;});
 $('createRoomBtn').addEventListener('click',()=>{const code=String(Math.floor(100000+Math.random()*900000));$('roomCode').textContent=code;$('duelStatus').textContent='방 번호가 생성되었습니다. 친구와 공유하세요. 실제 온라인 연결은 서버 연동 후 활성화됩니다.';});
 $('joinRoomBtn').addEventListener('click',()=>{const code=$('roomInput').value.trim();$('duelStatus').textContent=/^\\d{6}$/.test(code)?'방 번호 형식 확인 완료. 실제 대전은 온라인 서버 연결이 필요합니다.':'6자리 숫자 방 번호를 입력하세요.';});
-document.querySelectorAll('.skin-choice').forEach(btn=>btn.addEventListener('click',()=>{const skin=btn.dataset.skin;$('avatarSoldier').dataset.skin=skin;$('menuNotice').textContent=btn.querySelector('b').textContent+' 스킨 미리보기 적용';$('avatarSoldier').style.filter=skin==='night'?'hue-rotate(35deg) brightness(.72)':skin==='forest'?'hue-rotate(75deg) saturate(.8)':'none';}));
+document.querySelectorAll('.skin-choice').forEach(btn=>btn.addEventListener('click',()=>{const skin=btn.dataset.skin;$('avatarSoldier').dataset.skin=skin;$('menuNotice').textContent=btn.querySelector('b').textContent+' 스킨 미리보기 적용';$('avatarSoldier').style.filter=({snow:'none',night:'hue-rotate(35deg) brightness(.72) saturate(1.25)',forest:'hue-rotate(75deg) saturate(.8)',crimson:'hue-rotate(305deg) saturate(1.8) contrast(1.15)',phantom:'grayscale(.75) brightness(1.25) contrast(1.2)',gold:'sepia(.85) saturate(1.8) brightness(1.05)'})[skin]||'none';}));
 
 document.addEventListener('pointerlockchange',()=>{const was=locked;locked=document.pointerLockElement===canvas;if(was&&!locked){running=false;mouse.l=mouse.r=false;for(const k in keys)keys[k]=false;$('go').textContent='클릭하여 계속';$('start').hidden=false;}});
-addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space')e.preventDefault();if(!running||e.repeat)return;if(e.code==='KeyG')throwNade();if(e.code==='KeyR')reload();if(e.code==='KeyM'&&ac){muted=!muted;out.gain.value=muted?0:.7;}if(e.code==='Escape'&&!locked){running=false;$('start').hidden=false;}});
+addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space')e.preventDefault();if(!running||e.repeat)return;if(e.code==='KeyG')throwNade();if(e.code==='KeyR')reload();if(e.code==='Digit1')switchWeapon('carbine');if(e.code==='Digit2')switchWeapon('sniper');if(e.code==='KeyM'&&ac){muted=!muted;out.gain.value=muted?0:.7;}if(e.code==='Escape'&&!locked){running=false;$('start').hidden=false;}});
 addEventListener('keyup',e=>keys[e.code]=false);
 canvas.addEventListener('mousedown',e=>{if(!running)return;if(!locked){try{canvas.requestPointerLock()?.catch?.(()=>{});}catch{}}if(e.button===0)mouse.l=true;if(e.button===2)mouse.r=true;});
 addEventListener('mouseup',e=>{if(e.button===0)mouse.l=false;if(e.button===2)mouse.r=false;});
