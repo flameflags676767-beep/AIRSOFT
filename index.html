@@ -78,6 +78,7 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh}
 #scopeOverlay:after{content:"";position:absolute;left:50%;top:50%;width:min(65vmin,700px);height:min(65vmin,700px);transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(90deg,transparent calc(50% - .6px),#e9edf0d9 50%,transparent calc(50% + .6px)),linear-gradient(0deg,transparent calc(50% - .6px),#e9edf0d9 50%,transparent calc(50% + .6px));mask-image:radial-gradient(circle,black 0 58%,transparent 59%)}
 #scopeCenter{position:absolute;left:50%;top:50%;width:9px;height:9px;border:1px solid #ff5b5b;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 7px #ff3333}
 #scopeLabel{position:absolute;left:50%;top:calc(50% + min(36vmin,380px));transform:translateX(-50%);font:11px monospace;letter-spacing:3px;color:#dce8ed;text-shadow:0 1px 5px #000}
+#controlsBtn{margin-left:8px}#keybindList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:620px;margin:18px auto}.keybind-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;border:1px solid #6e9eaa55;background:#07131dcc;border-radius:9px;color:#dff7ff}.keybind-row button{min-width:90px;padding:9px 12px;border:1px solid #77c9dc88;border-radius:7px;background:#12303b;color:#fff;font-weight:800}.keybind-row button.waiting{background:#a66b20}.mob-layout-toggle{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));pointer-events:auto;border:1px solid #c8f3ff;background:#102d39eF;color:#fff;border-radius:9px;padding:10px 13px;font-weight:800;touch-action:manipulation}.layout-edit #movePad,.layout-edit .mob-btn{outline:2px dashed #ffe27a;touch-action:none;cursor:move}.layout-edit #mobileHint{display:none}@media(max-width:560px){#keybindList{grid-template-columns:1fr}.menu-top{flex-wrap:wrap;gap:8px}}
 #mobileControls{display:none;position:fixed;inset:0;z-index:12;pointer-events:none;touch-action:none;font-family:system-ui,sans-serif}
 #movePad{position:absolute;left:max(18px,env(safe-area-inset-left));bottom:max(24px,env(safe-area-inset-bottom));width:142px;height:142px;border:2px solid #d9f5ff80;border-radius:50%;background:radial-gradient(circle,#a8eaff18,#07131c99);box-shadow:0 0 22px #8eeaff20;pointer-events:auto;touch-action:none}
 #movePad:before{content:"";position:absolute;left:50%;top:50%;width:70%;height:70%;border:1px solid #d9f5ff30;border-radius:50%;transform:translate(-50%,-50%)}
@@ -112,11 +113,11 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh}
  <div id="hit"><i></i><i></i><i></i><i></i></div><div id="scopeOverlay"><div id="scopeCenter"></div><div id="scopeLabel">WHITE RIDGE · 4× OPTIC</div></div><div id="dmg"><i></i></div><div id="msg"></div>
  <div id="vit">VITALS <span id="hp">100</span><div class="bar"><i id="hpbar"></i></div></div>
  <div id="ammo"><b id="mag">30</b> <span id="res">/ 180</span><small><span id="weaponLabel">556 CARBINE</span> · <span id="nade">3</span> FRAG　|　1 카빈 / 2 저격총</small></div>
- <div id="mobileControls" aria-label="모바일 조작"><div id="movePad"><div id="moveKnob"></div></div><div id="mobileActions"><button class="mob-btn" id="mobFire">발사</button><button class="mob-btn" id="mobAim">조준</button><button class="mob-btn" id="mobJump">점프</button><button class="mob-btn" id="mobCrouch">앉기</button><button class="mob-btn" id="mobReload">장전</button><button class="mob-btn" id="mobNade">투척</button><button class="mob-btn" id="mobWeapon">무기</button></div><div id="mobileHint">왼쪽 이동 · 오른쪽 화면 드래그로 시점 조작</div></div>
+ <div id="mobileControls" aria-label="모바일 조작"><button class="mob-layout-toggle" id="mobileLayoutToggle">버튼 위치 조정</button><div id="movePad"><div id="moveKnob"></div></div><div id="mobileActions"><button class="mob-btn" id="mobFire">발사</button><button class="mob-btn" id="mobAim">조준</button><button class="mob-btn" id="mobJump">점프</button><button class="mob-btn" id="mobCrouch">앉기</button><button class="mob-btn" id="mobReload">장전</button><button class="mob-btn" id="mobNade">투척</button><button class="mob-btn" id="mobWeapon">무기</button></div><div id="mobileHint">왼쪽 이동 · 오른쪽 화면 드래그로 시점 조작</div></div>
 </div>
 <div id="start">
  <section id="mainMenu">
-  <header class="menu-top"><div class="menu-brand">WHITE RIDGE<span>TACTICAL TRAINING GROUNDS</span></div><button class="menu-shop" id="shopBtn">▣　상점</button></header>
+  <header class="menu-top"><div class="menu-brand">WHITE RIDGE<span>TACTICAL TRAINING GROUNDS</span></div><button class="menu-shop" id="shopBtn">▣　상점</button><button class="menu-shop" id="controlsBtn">⚙　조작 설정</button></header>
   <div class="menu-hero"><div class="menu-character" aria-label="WHITE RIDGE 플레이어 캐릭터">
    <div class="avatar-platform"></div><div class="avatar-soldier" id="avatarSoldier">
     <div class="avatar-head"></div><div class="avatar-helmet"></div><div class="avatar-visor"></div><div class="avatar-body"></div><div class="avatar-vest"></div><div class="avatar-arm left"></div><div class="avatar-arm right"></div><div class="avatar-leg left"></div><div class="avatar-leg right"></div><div class="avatar-boot left"></div><div class="avatar-boot right"></div><div class="avatar-rifle"></div>
@@ -129,6 +130,7 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh}
   <div class="duel-box" id="duelBox"><b>1 대 1 방</b><div class="duel-actions"><button id="createRoomBtn">방 만들기</button></div><div id="roomCode" style="font-size:28px;letter-spacing:8px;color:#eafaff">------</div><div class="duel-actions"><input id="roomInput" maxlength="6" inputmode="numeric" placeholder="방 번호 6자리"><button id="joinRoomBtn">참가</button></div><div id="duelStatus">온라인 대전은 매칭 서버 연결이 필요합니다.</div></div>
   <button class="menu-back" id="modeBack">뒤로</button>
  </section>
+ <section class="menu-panel" id="controlsScreen" hidden><h2>조작 설정</h2><p>PC 키 설정 — 변경할 항목을 누른 뒤 원하는 키를 입력하세요.</p><div id="keybindList" class="keybind-list"></div><button class="menu-back" id="controlsBack">저장하고 뒤로</button></section>
  <section class="menu-panel" id="shopScreen" hidden><h2>장비 상점</h2><p>캐릭터 외형을 선택하세요</p>
   <div class="shop-grid"><button class="skin-choice" data-skin="snow"><i class="skin-swatch"></i><b>빙설 유령</b><small>ARCTIC GHOST</small></button><button class="skin-choice" data-skin="night"><i class="skin-swatch"></i><b>나이트폴</b><small>NIGHTFALL</small></button><button class="skin-choice" data-skin="forest"><i class="skin-swatch"></i><b>헌터 위장</b><small>DEEP FOREST</small></button><button class="skin-choice" data-skin="crimson"><i class="skin-swatch"></i><b>크림슨 레이더</b><small>CRIMSON RAID</small></button><button class="skin-choice" data-skin="phantom"><i class="skin-swatch"></i><b>팬텀 스펙터</b><small>PHANTOM</small></button><button class="skin-choice" data-skin="gold"><i class="skin-swatch"></i><b>골드 스트라이크</b><small>GOLD STRIKE</small></button></div>
   <div id="menuNotice">스킨을 선택하면 캐릭터 미리보기에 적용됩니다.</div><button class="menu-back" id="shopBack">뒤로</button>
@@ -576,6 +578,19 @@ function hud(){
 }
  
 // ───── 입력 ─────
+
+// ───── 사용자 조작 설정 ─────
+const keyDefaults={forward:'KeyW',back:'KeyS',left:'KeyA',right:'KeyD',jump:'Space',crouch:'KeyC',reload:'KeyR',grenade:'KeyG',carbine:'Digit1',sniper:'Digit2'};
+const keyLabels={forward:'앞으로 이동',back:'뒤로 이동',left:'왼쪽 이동',right:'오른쪽 이동',jump:'점프',crouch:'앉기',reload:'장전',grenade:'수류탄',carbine:'카빈 선택',sniper:'저격총 선택'};
+let keyMap={...keyDefaults};try{keyMap={...keyMap,...JSON.parse(localStorage.getItem('wr-keymap')||'{}')};}catch{}
+let waitingKey=null;
+const codeName=code=>({Space:'Space',ShiftLeft:'Left Shift',ShiftRight:'Right Shift',ControlLeft:'Left Ctrl',AltLeft:'Left Alt',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→'}[code]||code.replace(/^Key/,'').replace(/^Digit/,''));
+function saveKeyMap(){localStorage.setItem('wr-keymap',JSON.stringify(keyMap));}
+function drawKeybinds(){const host=$('keybindList');if(!host)return;host.innerHTML=Object.keys(keyDefaults).map(k=>'<div class="keybind-row"><span>'+keyLabels[k]+'</span><button data-bind="'+k+'">'+codeName(keyMap[k])+'</button></div>').join('');host.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{waitingKey=b.dataset.bind;b.classList.add('waiting');b.textContent='키 입력 대기…';}));}
+$('controlsBtn').addEventListener('click',()=>{$('mainMenu').hidden=true;$('controlsScreen').hidden=false;drawKeybinds();});
+$('controlsBack').addEventListener('click',()=>{$('controlsScreen').hidden=true;$('mainMenu').hidden=false;saveKeyMap();});
+function internalKey(code){const entry=Object.entries(keyMap).find(([,v])=>v===code);return entry?({forward:'KeyW',back:'KeyS',left:'KeyA',right:'KeyD',jump:'Space',crouch:'KeyC'}[entry[0]]||null):null;}
+function actionForCode(code){return Object.keys(keyMap).find(k=>keyMap[k]===code);}
 function begin(){initAudio();$('start').hidden=true;$('modeScreen').hidden=true;$('shopScreen').hidden=true;running=true;const mobile=matchMedia('(pointer:coarse)').matches||innerWidth<=800;$('mobileControls').style.display=mobile?'block':'none';if(!mobile){try{const r=canvas.requestPointerLock();r?.catch?.(()=>{});}catch{}}}
 $('playBtn').addEventListener('click',()=>{$('mainMenu').hidden=true;$('modeScreen').hidden=false;});
 $('practiceBtn').addEventListener('click',begin);
@@ -588,30 +603,38 @@ $('joinRoomBtn').addEventListener('click',()=>{const code=$('roomInput').value.t
 document.querySelectorAll('.skin-choice').forEach(btn=>btn.addEventListener('click',()=>{const skin=btn.dataset.skin;$('avatarSoldier').dataset.skin=skin;$('menuNotice').textContent=btn.querySelector('b').textContent+' 스킨 미리보기 적용';$('avatarSoldier').style.filter=({snow:'none',night:'hue-rotate(35deg) brightness(.72) saturate(1.25)',forest:'hue-rotate(75deg) saturate(.8)',crimson:'hue-rotate(305deg) saturate(1.8) contrast(1.15)',phantom:'grayscale(.75) brightness(1.25) contrast(1.2)',gold:'sepia(.85) saturate(1.8) brightness(1.05)'})[skin]||'none';}));
 
 document.addEventListener('pointerlockchange',()=>{const was=locked;locked=document.pointerLockElement===canvas;if(was&&!locked){running=false;mouse.l=mouse.r=false;for(const k in keys)keys[k]=false;$('go').textContent='클릭하여 계속';$('start').hidden=false;}});
-addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space')e.preventDefault();if(!running||e.repeat)return;if(e.code==='KeyG')throwNade();if(e.code==='KeyR')reload();if(e.code==='Digit1')switchWeapon('carbine');if(e.code==='Digit2')switchWeapon('sniper');if(e.code==='KeyM'&&ac){muted=!muted;out.gain.value=muted?0:.7;}if(e.code==='Escape'&&!locked){running=false;$('mobileControls').style.display='none';$('start').hidden=false;}});
-addEventListener('keyup',e=>keys[e.code]=false);
+addEventListener('keydown',e=>{if(waitingKey){if(['Escape','Tab'].includes(e.code)){waitingKey=null;drawKeybinds();return;}const duplicate=Object.entries(keyMap).find(([k,v])=>v===e.code&&k!==waitingKey);if(duplicate){$('keybindList').querySelector('[data-bind="'+waitingKey+'"]').textContent='이미 사용 중';return;}keyMap[waitingKey]=e.code;waitingKey=null;saveKeyMap();drawKeybinds();e.preventDefault();return;}keys[e.code]=true;const internal=internalKey(e.code);if(internal)keys[internal]=true;if(e.code==='Space')e.preventDefault();if(!running||e.repeat)return;const action=actionForCode(e.code);if(action==='grenade')throwNade();if(action==='reload')reload();if(action==='carbine')switchWeapon('carbine');if(action==='sniper')switchWeapon('sniper');if(e.code==='KeyM'&&ac){muted=!muted;out.gain.value=muted?0:.7;}if(e.code==='Escape'&&!locked){running=false;$('mobileControls').style.display='none';$('start').hidden=false;}});
+addEventListener('keyup',e=>{keys[e.code]=false;const internal=internalKey(e.code);if(internal)keys[internal]=false;});
 canvas.addEventListener('mousedown',e=>{if(!running)return;if(!locked){try{canvas.requestPointerLock()?.catch?.(()=>{});}catch{}}if(e.button===0)mouse.l=true;if(e.button===2)mouse.r=true;});
 addEventListener('mouseup',e=>{if(e.button===0)mouse.l=false;if(e.button===2)mouse.r=false;});
 addEventListener('mousemove',e=>{if(!running||!(locked||mouse.l||mouse.r))return;const k=.0022*(1-me.ads*.45),mx=clamp(e.movementX,-250,250),my=clamp(e.movementY,-250,250);me.yaw-=mx*k;me.pitch=clamp(me.pitch-my*k,-1.4,1.4);me.sway[0]=clamp(me.sway[0]-mx*.00016,-.03,.03);me.sway[1]=clamp(me.sway[1]+my*.00016,-.03,.03);});
 addEventListener('contextmenu',e=>e.preventDefault());addEventListener('blur',()=>{mouse.l=mouse.r=false;for(const k in keys)keys[k]=false;});
  
+// 모바일 버튼 배치 편집: 화면에서 직접 끌어 위치를 저장
+let layoutEditing=false,layoutDrag=null;
+const layoutEls=[$('movePad'),...Array.from(document.querySelectorAll('#mobileActions .mob-btn'))];
+function loadMobileLayout(){try{const saved=JSON.parse(localStorage.getItem('wr-mobile-layout')||'{}');layoutEls.forEach(el=>{const p=saved[el.id];if(p){el.style.left=p.x+'%';el.style.top=p.y+'%';el.style.right='auto';el.style.bottom='auto';}});}catch{}}
+function saveMobileLayout(){const data={};layoutEls.forEach(el=>{const r=el.getBoundingClientRect();data[el.id]={x:Math.max(0,Math.min(96,r.left/innerWidth*100)),y:Math.max(0,Math.min(94,r.top/innerHeight*100))};});localStorage.setItem('wr-mobile-layout',JSON.stringify(data));}
+loadMobileLayout();
+$('mobileLayoutToggle').addEventListener('click',()=>{layoutEditing=!layoutEditing;$('mobileControls').classList.toggle('layout-edit',layoutEditing);$('mobileLayoutToggle').textContent=layoutEditing?'배치 저장':'버튼 위치 조정';if(!layoutEditing)saveMobileLayout();});
+layoutEls.forEach(el=>{el.addEventListener('pointerdown',e=>{if(!layoutEditing)return;e.preventDefault();e.stopImmediatePropagation();layoutDrag={el,id:e.pointerId,dx:e.clientX-el.getBoundingClientRect().left,dy:e.clientY-el.getBoundingClientRect().top};el.setPointerCapture(e.pointerId);});el.addEventListener('pointermove',e=>{if(!layoutDrag||layoutDrag.id!==e.pointerId||layoutDrag.el!==el)return;e.preventDefault();const x=Math.max(0,Math.min(innerWidth-el.offsetWidth,e.clientX-layoutDrag.dx)),y=Math.max(0,Math.min(innerHeight-el.offsetHeight,e.clientY-layoutDrag.dy));el.style.left=x/innerWidth*100+'%';el.style.top=y/innerHeight*100+'%';el.style.right='auto';el.style.bottom='auto';});const end=e=>{if(layoutDrag?.id===e.pointerId&&layoutDrag.el===el)layoutDrag=null;};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);});
 // 모바일 터치 조작: 가상 조이스틱 + 우측 드래그 시점 + 액션 버튼
 const movePad=$('movePad'),moveKnob=$('moveKnob');
 let movePointer=null,lookTouch=null,lastLookX=0,lastLookY=0,crouchToggle=false;
 function setMoveFromPoint(x,y){const r=movePad.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=x-cx,dy=y-cy,max=r.width*.34,d=Math.hypot(dx,dy),k=d>max?max/d:1,px=dx*k,py=dy*k;moveKnob.style.left=`calc(50% + ${px}px)`;moveKnob.style.top=`calc(50% + ${py}px)`;keys.KeyW=py<-12;keys.KeyS=py>12;keys.KeyA=px<-12;keys.KeyD=px>12;}
 function resetMove(){movePointer=null;keys.KeyW=keys.KeyA=keys.KeyS=keys.KeyD=false;moveKnob.style.left='50%';moveKnob.style.top='50%';}
-movePad.addEventListener('pointerdown',e=>{if(!running)return;e.preventDefault();movePointer=e.pointerId;movePad.setPointerCapture(e.pointerId);setMoveFromPoint(e.clientX,e.clientY);});
+movePad.addEventListener('pointerdown',e=>{if(layoutEditing||!running)return;e.preventDefault();movePointer=e.pointerId;movePad.setPointerCapture(e.pointerId);setMoveFromPoint(e.clientX,e.clientY);});
 movePad.addEventListener('pointermove',e=>{if(e.pointerId===movePointer){e.preventDefault();setMoveFromPoint(e.clientX,e.clientY);}});
 movePad.addEventListener('pointerup',e=>{if(e.pointerId===movePointer)resetMove();});
 movePad.addEventListener('pointercancel',resetMove);
-function holdButton(id,down,up){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();el.classList.add('active');down();});const release=e=>{e.preventDefault();el.classList.remove('active');up?.();};el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);el.addEventListener('lostpointercapture',()=>{el.classList.remove('active');up?.();});}
+function holdButton(id,down,up){const el=$(id);el.addEventListener('pointerdown',e=>{if(layoutEditing)return;e.preventDefault();e.stopPropagation();el.classList.add('active');down();});const release=e=>{e.preventDefault();el.classList.remove('active');up?.();};el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);el.addEventListener('lostpointercapture',()=>{el.classList.remove('active');up?.();});}
 holdButton('mobFire',()=>{mouse.l=true;},()=>{mouse.l=false;});
 holdButton('mobAim',()=>{mouse.r=true;},()=>{mouse.r=false;});
 holdButton('mobJump',()=>{keys.Space=true;},()=>{keys.Space=false;});
-$('mobCrouch').addEventListener('pointerdown',e=>{e.preventDefault();crouchToggle=!crouchToggle;keys.KeyC=crouchToggle;$('mobCrouch').classList.toggle('active',crouchToggle);});
-$('mobReload').addEventListener('pointerdown',e=>{e.preventDefault();reload();});
-$('mobNade').addEventListener('pointerdown',e=>{e.preventDefault();throwNade();});
-$('mobWeapon').addEventListener('pointerdown',e=>{e.preventDefault();switchWeapon(activeWeapon==='carbine'?'sniper':'carbine');});
+$('mobCrouch').addEventListener('pointerdown',e=>{if(layoutEditing)return;e.preventDefault();crouchToggle=!crouchToggle;keys.KeyC=crouchToggle;$('mobCrouch').classList.toggle('active',crouchToggle);});
+$('mobReload').addEventListener('pointerdown',e=>{if(layoutEditing)return;e.preventDefault();reload();});
+$('mobNade').addEventListener('pointerdown',e=>{if(layoutEditing)return;e.preventDefault();throwNade();});
+$('mobWeapon').addEventListener('pointerdown',e=>{if(layoutEditing)return;e.preventDefault();switchWeapon(activeWeapon==='carbine'?'sniper':'carbine');});
 canvas.addEventListener('pointerdown',e=>{if(!running||e.pointerType!=='touch'||e.clientX<innerWidth*.38)return;lookTouch=e.pointerId;lastLookX=e.clientX;lastLookY=e.clientY;});
 canvas.addEventListener('pointermove',e=>{if(e.pointerId!==lookTouch)return;e.preventDefault();const dx=e.clientX-lastLookX,dy=e.clientY-lastLookY;lastLookX=e.clientX;lastLookY=e.clientY;const k=.0042*(1-me.ads*.35);me.yaw-=clamp(dx,-90,90)*k;me.pitch=clamp(me.pitch-clamp(dy,-90,90)*k,-1.4,1.4);});
 const endLook=e=>{if(e.pointerId===lookTouch)lookTouch=null;};canvas.addEventListener('pointerup',endLook);canvas.addEventListener('pointercancel',endLook);
