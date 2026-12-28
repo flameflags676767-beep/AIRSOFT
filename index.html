@@ -93,7 +93,7 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh}
 #mobNade{right:143px;bottom:22px;width:43px;height:43px;font-size:10px}
 #mobWeapon{right:84px;bottom:151px;width:48px;height:34px;border-radius:18px;font-size:10px}
 #mobileHint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font-size:9px;letter-spacing:1px;color:#dff7ff9c;white-space:nowrap;text-shadow:0 1px 4px #000}
-@media (pointer:coarse),(max-width:800px){#mobileControls{display:block}#ammo{right:16px;bottom:auto;top:58px}#ammo b{font-size:34px}#ammo small{font-size:9px;letter-spacing:1px}#vit{left:16px;bottom:auto;top:58px;width:150px}#obj{left:16px;top:12px;font-size:11px}#compass{top:10px;width:220px}#feed{right:14px;top:105px;font-size:10px}#msg{top:57%;font-size:14px}#scopeLabel{letter-spacing:1px;font-size:9px}}
+@media (pointer:coarse),(max-width:800px){#mobileControls{display:none}#ammo{right:16px;bottom:auto;top:58px}#ammo b{font-size:34px}#ammo small{font-size:9px;letter-spacing:1px}#vit{left:16px;bottom:auto;top:58px;width:150px}#obj{left:16px;top:12px;font-size:11px}#compass{top:10px;width:220px}#feed{right:14px;top:105px;font-size:10px}#msg{top:57%;font-size:14px}#scopeLabel{letter-spacing:1px;font-size:9px}}
 @media(max-width:390px){#movePad{width:120px;height:120px}#mobileActions{transform:scale(.86);transform-origin:bottom right;right:12px;bottom:14px}#vit{width:120px}#compass{width:170px}}
 @media(max-width:650px){#scopeOverlay:before{width:82vmin;height:82vmin}#scopeOverlay:after{width:77vmin;height:77vmin}}
 @keyframes soldierFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
@@ -576,7 +576,7 @@ function hud(){
 }
  
 // ───── 입력 ─────
-function begin(){initAudio();$('start').hidden=true;$('modeScreen').hidden=true;$('shopScreen').hidden=true;running=true;if(!matchMedia('(pointer:coarse)').matches){try{const r=canvas.requestPointerLock();r?.catch?.(()=>{});}catch{}}}
+function begin(){initAudio();$('start').hidden=true;$('modeScreen').hidden=true;$('shopScreen').hidden=true;running=true;const mobile=matchMedia('(pointer:coarse)').matches||innerWidth<=800;$('mobileControls').style.display=mobile?'block':'none';if(!mobile){try{const r=canvas.requestPointerLock();r?.catch?.(()=>{});}catch{}}}
 $('playBtn').addEventListener('click',()=>{$('mainMenu').hidden=true;$('modeScreen').hidden=false;});
 $('practiceBtn').addEventListener('click',begin);
 $('duelBtn').addEventListener('click',()=>{$('duelBox').style.display='flex';$('duelStatus').textContent='방을 만들거나 친구에게 받은 6자리 번호를 입력하세요.';});
@@ -588,7 +588,7 @@ $('joinRoomBtn').addEventListener('click',()=>{const code=$('roomInput').value.t
 document.querySelectorAll('.skin-choice').forEach(btn=>btn.addEventListener('click',()=>{const skin=btn.dataset.skin;$('avatarSoldier').dataset.skin=skin;$('menuNotice').textContent=btn.querySelector('b').textContent+' 스킨 미리보기 적용';$('avatarSoldier').style.filter=({snow:'none',night:'hue-rotate(35deg) brightness(.72) saturate(1.25)',forest:'hue-rotate(75deg) saturate(.8)',crimson:'hue-rotate(305deg) saturate(1.8) contrast(1.15)',phantom:'grayscale(.75) brightness(1.25) contrast(1.2)',gold:'sepia(.85) saturate(1.8) brightness(1.05)'})[skin]||'none';}));
 
 document.addEventListener('pointerlockchange',()=>{const was=locked;locked=document.pointerLockElement===canvas;if(was&&!locked){running=false;mouse.l=mouse.r=false;for(const k in keys)keys[k]=false;$('go').textContent='클릭하여 계속';$('start').hidden=false;}});
-addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space')e.preventDefault();if(!running||e.repeat)return;if(e.code==='KeyG')throwNade();if(e.code==='KeyR')reload();if(e.code==='Digit1')switchWeapon('carbine');if(e.code==='Digit2')switchWeapon('sniper');if(e.code==='KeyM'&&ac){muted=!muted;out.gain.value=muted?0:.7;}if(e.code==='Escape'&&!locked){running=false;$('start').hidden=false;}});
+addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space')e.preventDefault();if(!running||e.repeat)return;if(e.code==='KeyG')throwNade();if(e.code==='KeyR')reload();if(e.code==='Digit1')switchWeapon('carbine');if(e.code==='Digit2')switchWeapon('sniper');if(e.code==='KeyM'&&ac){muted=!muted;out.gain.value=muted?0:.7;}if(e.code==='Escape'&&!locked){running=false;$('mobileControls').style.display='none';$('start').hidden=false;}});
 addEventListener('keyup',e=>keys[e.code]=false);
 canvas.addEventListener('mousedown',e=>{if(!running)return;if(!locked){try{canvas.requestPointerLock()?.catch?.(()=>{});}catch{}}if(e.button===0)mouse.l=true;if(e.button===2)mouse.r=true;});
 addEventListener('mouseup',e=>{if(e.button===0)mouse.l=false;if(e.button===2)mouse.r=false;});
