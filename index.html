@@ -98,7 +98,7 @@ const weapon=()=>catalog.find(w=>w.id===current),activeSkin=()=>skins.find(s=>s.
 function save(){localStorage.setItem('as_credits',credits);localStorage.setItem('as_owned',JSON.stringify(unlocked));localStorage.setItem('as_skins',JSON.stringify(ownedSkins));}
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2200)}
 function refresh(){ $('credits').textContent=credits;$('ammo').textContent=ammo[current];$('reserve').textContent=reserve[current];$('weaponName').textContent=weapon().name.toUpperCase();$('modeLabel').textContent=conn?'1 VS 1': 'RANGE';$('roomLabel').textContent=roomCode||'—';}
-let scene,camera,renderer,clock,gun,gunBase,targets=[],casings=[],remoteBody,arenaGroup,remoteMesh,bots=[],capturePoint=null,capturePct=0,blueScore=0,orangeScore=0,captureLocked=false,gameMode='range',mapId='ridge',jumpVel=0,aiming=false,fireTimer=null;
+let scene,camera,renderer,clock,gun,gunBase,targets=[],casings=[],remoteBody,arenaGroup,bots=[],capturePoint=null,capturePct=0,blueScore=0,orangeScore=0,captureLocked=false,gameMode='range',mapId='ridge',jumpVel=0,aiming=false,fireTimer=null;
 let touchMove={x:0,y:0},stickPointer=null,aimPointer=null,aimLast={x:0,y:0};
 function init3D(){
  if(renderer){buildArena();return;}
@@ -118,7 +118,8 @@ function buildArena(){
  if(!arenaGroup)return;
  while(arenaGroup.children.length){const o=arenaGroup.children.pop();if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}}
  targets=[];bots=[];capturePct=0;blueScore=0;orangeScore=0;captureLocked=false;
- const mapId=$('mapSelect')?.value||'ridge';
+ if(remoteMesh){scene.remove(remoteMesh);remoteMesh=null;}
+ const selectedMapId=$('mapSelect')?.value||'ridge';
  const mapData={
   ridge:{bg:0x91a7ad,fog:0x91a7ad,floor:0x59635f,label:'설산 계곡'},
   warehouse:{bg:0x263b47,fog:0x263b47,floor:0x465158,label:'컨테이너 창고'},
