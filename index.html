@@ -567,8 +567,8 @@ function say(t,s=1.5){$('msg').textContent=t;msgT=s;}
 function damageEnemy(e,amount,head){if(e.dead)return;e.hp-=amount;hitT=.18;popDamage(Math.round(amount),head);if(e.hp<=0){e.dead=.001;e.respawn=14;me.kills++;me.streak++;const bonus=(head?25:0)+(me.streak>=3?Math.min(100,me.streak*10):0);awardShopCredits(75+bonus);$('hit').className='kill';hitT=.35;feed(`적 제압 ${head?'· 헤드샷 ':''}· ${Math.round(Math.hypot(e.x-me.x,e.z-me.z))}m · +${75+bonus} CR`);if(me.streak>=3)say(`${me.streak} 연속 제압!`,1.8);SFX.mark(true);}else{$('hit').className='';SFX.mark(false);}}
 function popDamage(n,head){const d=document.createElement('div');d.className='dmgnum'+(head?' head':'');d.textContent=n;d.style.left=`calc(50% + ${Math.random()*70-10|0}px)`;d.style.top=`calc(50% - ${30+Math.random()*30|0}px)`;$('hud').append(d);setTimeout(()=>d.remove(),700);}
 function fire(){
-  if(me.reload>0||me.cool>0||me.dead)return;const W_=WEAPONS[activeWeapon];if(!W_.auto&&me.held)return;me.held=true;if(me.mag<=0){SFX.click();me.cool=.25;reload();return;}
-  me.mag--;saveAmmo();me.cool=W_.cool;const spread=W_.spread*(me.ads>.7?W_.adsSp:1)+me.spread*.02*(me.ads>.7?.4:1);
+  if(me.reload>0||me.cool>0||me.dead)return;const W_=WEAPONS[activeWeapon],infiniteAmmo=activeWeapon==='admin';if(!W_.auto&&me.held)return;me.held=true;if(!infiniteAmmo&&me.mag<=0){SFX.click();me.cool=.25;reload();return;}
+  if(!infiniteAmmo){me.mag--;saveAmmo();}me.cool=W_.cool;const spread=W_.spread*(me.ads>.7?W_.adsSp:1)+me.spread*.02*(me.ads>.7?.4:1);
   const o=eye(),d=viewDir(me.yaw+rr(-spread,spread),me.pitch+me.recoil+rr(-spread,spread));let{dist,kind}=raycast(o,d,400),target=null,head=false;
   for(const e of enemies){if(e.dead)continue;const gy=height(e.x,e.z);for(const[h,r,hd]of[[1.74,.17,true],[1.3,.3,false],[.95,.26,false],[.5,.22,false],[.15,.2,false]]){const t=raySphere(o,d,[e.x,gy+h,e.z],r);if(t<dist){dist=t;target=e;head=hd;kind='flesh';}}}
   const hit=add(o,mul(d,dist));
@@ -581,7 +581,7 @@ function fire(){
   if(W_.delay)me.eject=W_.delay;else ejectCasing();
   puff(muzzle,1,{spread:.2,up:.4,life:.5,size:.06*W_.kick**.5,grow:.4,g:-.3,c:[.6,.58,.55,.22]});SFX.shot(null,W_.snd);
 }
-function reload(){if(me.reload>0||me.mag===magSize()||me.res<=0||me.dead)return;me.reload=WEAPONS[activeWeapon].reload;me.eject=0;say('재장전',2);SFX.click(.15);SFX.click(1.2);SFX.click(1.75);}
+function reload(){if(activeWeapon==='admin'||me.reload>0||me.mag===magSize()||me.res<=0||me.dead)return;me.reload=WEAPONS[activeWeapon].reload;me.eject=0;say('재장전',2);SFX.click(.15);SFX.click(1.2);SFX.click(1.75);}
 const nades=[];
 function throwNade(){if(me.nades<=0||me.dead)return;me.nades--;const d=viewDir();nades.push({p:add(eye(),mul(d,.6)),v:add(mul(d,19),[0,3,0]),t:2.2});SFX.click();}
 function explode(p){SFX.boom(p);const d=len(sub(p,eye()));me.shake=Math.min(2,me.shake+clamp(18/(d+3),0,1.6));
@@ -723,7 +723,7 @@ function hud(){
   const scoped=activeWeapon==='sniper'&&me.ads>.68&&!me.dead;$('scopeOverlay').style.display=scoped?'block':'none';
   const gap=7+me.spread*26+((keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD)?7:0),op=(activeWeapon==='minigun'?1:1-me.ads)*(me.dead?0:1)*(scoped?0:1);
   ch.forEach((c,i)=>{const v=i<2,s=i%2?1:-1;c.style.width=(v?2:9)+'px';c.style.height=(v?9:2)+'px';c.style.opacity=op;c.style.transform=v?`translate(-1px,${s*(gap+4.5)-4.5}px)`:`translate(${s*(gap+4.5)-4.5}px,-1px)`;});
-  $('mag').textContent=me.mag;$('mag').style.color=me.mag<=magSize()*.25?'#ff6a45':'';$('res').textContent='/ '+me.res;$('nade').textContent=me.nades;$('hp').textContent=Math.ceil(me.hp);$('hpbar').style.width=me.hp+'%';
+  $('mag').textContent=activeWeapon==='admin'?'∞':me.mag;$('mag').style.color=activeWeapon!=='admin'&&me.mag<=magSize()*.25?'#ff6a45':'';$('res').textContent=activeWeapon==='admin'?'/ ∞':'/ '+me.res;$('nade').textContent=me.nades;$('hp').textContent=Math.ceil(me.hp);$('hpbar').style.width=me.hp+'%';
   $('obj').textContent=`검문소 적 제압  ·  ${me.kills}`;
   const heading=((-me.yaw*180/Math.PI)%360+360)%360,marks=[];for(let a=0;a<360;a+=15){const d=((a-heading+540)%360)-180;if(Math.abs(d)<70)marks.push(`<span style="left:${180+d*2.6}px">${({0:'N',90:'E',180:'S',270:'W'})[a]??a}</span>`);}$('compass').innerHTML=marks.join('');
   $('hit').style.opacity=hitT>0?1:0;$('dmg').style.opacity=dmgT;$('dmg').style.transform=`rotate(${dmgFrom+me.yaw}rad)`;$('blood').style.opacity=clamp((100-me.hp)/90,0,.85);
