@@ -10,7 +10,7 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh}
 #hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 3px #000c;font-variant-numeric:tabular-nums}
 #ammo{position:absolute;right:36px;bottom:28px;text-align:right}#ammo b{font-size:48px;font-weight:700}#ammo span{font-size:20px;opacity:.7}#ammo small{display:block;letter-spacing:3px}
 #vit{position:absolute;left:36px;bottom:34px;width:240px}#vit .bar{height:6px;background:#0008;margin-top:6px}#vit i{display:block;height:100%;background:#f3ede2}
-#obj{position:absolute;left:36px;top:28px;letter-spacing:2px;line-height:1.8}
+#obj{position:absolute;left:36px;top:28px;letter-spacing:2px;line-height:1.8}#combatStats{position:absolute;left:36px;top:62px;font-size:11px;letter-spacing:1.4px;color:#cce8ef;background:#06131b99;border-left:2px solid #9ad9e8;padding:4px 8px;line-height:1.4}#combatStats strong{color:#ffe0a0}
 #compass{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:360px;height:30px;overflow:hidden;border-bottom:1px solid #fff8}
 #compass span{position:absolute;transform:translateX(-50%);font-weight:700}
 #feed{position:absolute;right:36px;top:28px;text-align:right;line-height:1.8}
@@ -98,7 +98,7 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh}
 #mobNade{right:143px;bottom:22px;width:43px;height:43px;font-size:10px}
 #mobWeapon{right:84px;bottom:151px;width:48px;height:34px;border-radius:18px;font-size:10px}
 #mobileHint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font-size:9px;letter-spacing:1px;color:#dff7ff9c;white-space:nowrap;text-shadow:0 1px 4px #000}
-@media (pointer:coarse),(max-width:800px){#mobileControls{display:none}#ammo{right:16px;bottom:auto;top:58px}#ammo b{font-size:34px}#ammo small{font-size:9px;letter-spacing:1px}#vit{left:16px;bottom:auto;top:58px;width:150px}#obj{left:16px;top:12px;font-size:11px}#compass{top:10px;width:220px}#feed{right:14px;top:105px;font-size:10px}#msg{top:57%;font-size:14px}#scopeLabel{letter-spacing:1px;font-size:9px}}
+@media (pointer:coarse),(max-width:800px){#mobileControls{display:none}#ammo{right:16px;bottom:auto;top:58px}#ammo b{font-size:34px}#ammo small{font-size:9px;letter-spacing:1px}#vit{left:16px;bottom:auto;top:58px;width:150px}#obj{left:16px;top:12px;font-size:11px}#combatStats{left:16px;top:98px;font-size:9px;letter-spacing:.7px;padding:4px 6px}#compass{top:10px;width:220px}#feed{right:14px;top:105px;font-size:10px}#msg{top:57%;font-size:14px}#scopeLabel{letter-spacing:1px;font-size:9px}}
 @media(max-width:390px){#movePad{width:120px;height:120px}#mobileActions{transform:scale(.86);transform-origin:bottom right;right:12px;bottom:14px}#vit{width:120px}#compass{width:170px}}
 @media(max-width:650px){#scopeOverlay:before{width:82vmin;height:82vmin}#scopeOverlay:after{width:77vmin;height:77vmin}}
 @keyframes soldierFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
@@ -118,7 +118,7 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh}
 <canvas id="c"></canvas>
 <div id="hud">
  <div id="vig"></div><div id="blood"></div>
- <div id="obj"></div><div id="compass"></div><div id="feed"></div>
+ <div id="obj"></div><div id="combatStats">SCOUT RANK · K 0 · HS 0 · ACC 0%</div><div id="compass"></div><div id="feed"></div>
  <div class="ch"></div><div class="ch"></div><div class="ch"></div><div class="ch"></div>
  <div id="hit"><i></i><i></i><i></i><i></i></div><div id="scopeOverlay"><div id="scopeCenter"></div><div id="scopeLabel">WHITE RIDGE · 4× OPTIC</div></div><div id="dmg"><i></i></div><div id="msg"></div>
  <div id="vit">VITALS <span id="hp">100</span><div class="bar"><i id="hpbar"></i></div></div>
@@ -539,7 +539,7 @@ const pvao=gl.createVertexArray(),pbuf=gl.createBuffer();gl.bindVertexArray(pvao
 [[0,3,0],[1,4,3],[2,3,7]].forEach(([l,n,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,40,o*4);});gl.bindVertexArray(null);
  
 // ───── 플레이어 ─────
-const me={x:0,z:14,y:0,vy:0,yaw:0,pitch:.015,crouch:0,hp:100,mag:30,res:180,nades:3,cool:0,reload:0,kills:0,hurtAt:-9,dead:0,
+const me={x:0,z:14,y:0,vy:0,yaw:0,pitch:.015,crouch:0,hp:100,mag:30,res:180,nades:3,cool:0,reload:0,kills:0,deaths:0,shotsFired:0,hits:0,headshots:0,totalDamage:0,bestStreak:0,hurtAt:-9,dead:0,
   recoil:0,recoilV:0,kickYaw:0,kickZ:0,kickR:0,draw:0,spin:0,spinA:0,boltT:9,eject:0,held:false,streak:0,vel:[0,0,0],ads:0,bob:0,stepT:0,sway:[0,0],spread:0,shake:0,flash:0};
 me.y=height(me.x,me.z);
 const eye=()=>[me.x,me.y+1.68-me.crouch*.65,me.z];
@@ -564,11 +564,11 @@ function raycast(o,d,range){let dist=range,kind=null,prev=0;
   return{dist,kind};}
 function feed(t){const d=document.createElement('div');d.textContent=t;$('feed').append(d);setTimeout(()=>d.remove(),4000);}
 function say(t,s=1.5){$('msg').textContent=t;msgT=s;}
-function damageEnemy(e,amount,head){if(e.dead)return;e.hp-=amount;hitT=.18;popDamage(Math.round(amount),head);if(e.hp<=0){e.dead=.001;e.respawn=14;me.kills++;me.streak++;const bonus=(head?25:0)+(me.streak>=3?Math.min(100,me.streak*10):0);awardShopCredits(75+bonus);$('hit').className='kill';hitT=.35;feed(`적 제압 ${head?'· 헤드샷 ':''}· ${Math.round(Math.hypot(e.x-me.x,e.z-me.z))}m · +${75+bonus} CR`);if(me.streak>=3)say(`${me.streak} 연속 제압!`,1.8);SFX.mark(true);}else{$('hit').className='';SFX.mark(false);}}
+function damageEnemy(e,amount,head){if(e.dead)return;const dealt=Math.max(0,Math.min(e.hp,amount));e.hp-=amount;me.hits++;me.totalDamage+=dealt;if(head)me.headshots++;hitT=.18;popDamage(Math.round(amount),head);if(e.hp<=0){e.dead=.001;e.respawn=14;me.kills++;me.streak++;me.bestStreak=Math.max(me.bestStreak,me.streak);const bonus=(head?25:0)+(me.streak>=3?Math.min(100,me.streak*10):0);awardShopCredits(75+bonus);$('hit').className='kill';hitT=.35;feed(`적 제압 ${head?'· 헤드샷 ':''}· ${Math.round(Math.hypot(e.x-me.x,e.z-me.z))}m · +${75+bonus} CR`);const streakPrize=({5:150,10:300,15:500,20:800})[me.streak]||0;if(streakPrize){awardShopCredits(streakPrize);feed(`${me.streak} 연속 제압 보너스 +${streakPrize} CR`);say(`${me.streak} 연속 제압 · 보너스 지급!`,2.2);}else if(me.streak>=3)say(`${me.streak} 연속 제압!`,1.8);SFX.mark(true);}else{$('hit').className='';SFX.mark(false);}}
 function popDamage(n,head){const d=document.createElement('div');d.className='dmgnum'+(head?' head':'');d.textContent=n;d.style.left=`calc(50% + ${Math.random()*70-10|0}px)`;d.style.top=`calc(50% - ${30+Math.random()*30|0}px)`;$('hud').append(d);setTimeout(()=>d.remove(),700);}
 function fire(){
   if(me.reload>0||me.cool>0||me.dead)return;const W_=WEAPONS[activeWeapon],infiniteAmmo=activeWeapon==='admin';if(!W_.auto&&me.held)return;me.held=true;if(!infiniteAmmo&&me.mag<=0){SFX.click();me.cool=.25;reload();return;}
-  if(!infiniteAmmo){me.mag--;saveAmmo();}me.cool=W_.cool;const spread=W_.spread*(me.ads>.7?W_.adsSp:1)+me.spread*.02*(me.ads>.7?.4:1);
+  if(!infiniteAmmo){me.mag--;saveAmmo();}me.shotsFired++;me.cool=W_.cool;const spread=W_.spread*(me.ads>.7?W_.adsSp:1)+me.spread*.02*(me.ads>.7?.4:1);
   const o=eye(),d=viewDir(me.yaw+rr(-spread,spread),me.pitch+me.recoil+rr(-spread,spread));let{dist,kind}=raycast(o,d,400),target=null,head=false;
   for(const e of enemies){if(e.dead)continue;const gy=height(e.x,e.z);for(const[h,r,hd]of[[1.74,.17,true],[1.3,.3,false],[.95,.26,false],[.5,.22,false],[.15,.2,false]]){const t=raySphere(o,d,[e.x,gy+h,e.z],r);if(t<dist){dist=t;target=e;head=hd;kind='flesh';}}}
   const hit=add(o,mul(d,dist));
@@ -587,7 +587,7 @@ function throwNade(){if(me.nades<=0||me.dead)return;me.nades--;const d=viewDir()
 function explode(p){SFX.boom(p);const d=len(sub(p,eye()));me.shake=Math.min(2,me.shake+clamp(18/(d+3),0,1.6));
   puff(p,30,{spread:4,up:5,life:.28,size:.8,grow:3,g:0,c:[1,.5,.14,.9],add:2});puff(p,45,{spread:3,up:5,life:3.2,size:.9,grow:1.3,g:.6,c:[.34,.31,.31,.32]});puff(p,70,{spread:9,up:11,life:1.4,size:.13,c:[.85,.87,.92,.9]});puff(p,30,{spread:14,up:12,life:.7,size:.05,c:[1,.75,.3,1],add:2});
   for(const e of enemies){const k=Math.hypot(e.x-p[0],e.z-p[2]);if(k<9)damageEnemy(e,150*(1-k/10),false);}}
-function hurt(n,from){if(me.dead)return;me.hp-=n;me.hurtAt=time;dmgT=1;dmgFrom=Math.atan2(from[0]-me.x,-(from[2]-me.z));me.shake+=.4;if(me.hp<=0){me.hp=0;me.dead=4;me.streak=0;me.eject=0;say('전사 — 4초 후 복귀',4);}}
+function hurt(n,from){if(me.dead)return;me.hp-=n;me.hurtAt=time;dmgT=1;dmgFrom=Math.atan2(from[0]-me.x,-(from[2]-me.z));me.shake+=.4;if(me.hp<=0){me.hp=0;me.dead=4;me.deaths++;me.streak=0;me.eject=0;say('전사 — 4초 후 복귀',4);}}
  
 function collide(nx,nz){if(Math.abs(nx)>45||nz>60||nz<-140)return true;if(height(nx,nz)-height(me.x,me.z)>.35)return true;
   for(const s of solids)if(nx>s.min[0]-.35&&nx<s.max[0]+.35&&nz>s.min[2]-.35&&nz<s.max[2]+.35&&me.y+.25<s.max[1]&&me.y+1.6>s.min[1])return true;
@@ -724,7 +724,7 @@ function hud(){
   const gap=7+me.spread*26+((keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD)?7:0),op=(activeWeapon==='minigun'?1:1-me.ads)*(me.dead?0:1)*(scoped?0:1);
   ch.forEach((c,i)=>{const v=i<2,s=i%2?1:-1;c.style.width=(v?2:9)+'px';c.style.height=(v?9:2)+'px';c.style.opacity=op;c.style.transform=v?`translate(-1px,${s*(gap+4.5)-4.5}px)`:`translate(${s*(gap+4.5)-4.5}px,-1px)`;});
   $('mag').textContent=activeWeapon==='admin'?'∞':me.mag;$('mag').style.color=activeWeapon!=='admin'&&me.mag<=magSize()*.25?'#ff6a45':'';$('res').textContent=activeWeapon==='admin'?'/ ∞':'/ '+me.res;$('nade').textContent=me.nades;$('hp').textContent=Math.ceil(me.hp);$('hpbar').style.width=me.hp+'%';
-  $('obj').textContent=`검문소 적 제압  ·  ${me.kills}`;
+  $('obj').textContent=`검문소 적 제압  ·  ${me.kills}`;const accuracy=me.shotsFired?Math.round(me.hits/me.shotsFired*100):0,rank=me.kills>=25?'ACE':me.kills>=15?'ELITE':me.kills>=8?'SHARPSHOOTER':me.kills>=3?'VETERAN':'SCOUT';$('combatStats').innerHTML=`<strong>${rank}</strong>　K ${me.kills} · D ${me.deaths} · HS ${me.headshots} · ACC ${accuracy}% · BEST ${me.bestStreak}`;
   const heading=((-me.yaw*180/Math.PI)%360+360)%360,marks=[];for(let a=0;a<360;a+=15){const d=((a-heading+540)%360)-180;if(Math.abs(d)<70)marks.push(`<span style="left:${180+d*2.6}px">${({0:'N',90:'E',180:'S',270:'W'})[a]??a}</span>`);}$('compass').innerHTML=marks.join('');
   $('hit').style.opacity=hitT>0?1:0;$('dmg').style.opacity=dmgT;$('dmg').style.transform=`rotate(${dmgFrom+me.yaw}rad)`;$('blood').style.opacity=clamp((100-me.hp)/90,0,.85);
   if(msgT<=0)$('msg').textContent=me.mag===0&&me.res>0?'R — 재장전':'';
